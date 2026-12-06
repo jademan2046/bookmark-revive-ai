@@ -6,44 +6,62 @@
 <title>Bookmark Revive AI - Wake Up Forgotten Bookmarks</title>
 <meta name="description" content="Bookmark Revive AI takes over your new tab page and helps you rediscover forgotten bookmarks. Favorites, precise search, Rediscover and Shortlist, with an optional one-line AI summary.">
 <style>
-:root{--ink:#23211d;--muted:#6b675e;--paper:#faf7f0;--card:#fff;--line:#e6dfd2;--accent:#b3402e;--accent-d:#8f2f20}
+:root{--ink:#1a1a1a;--muted:#5c5c5c;--paper:#fff;--soft:#e8e8e8;--accent:#c23b22;--accent-d:#9c2d18;--sand:#f4efe6}
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}
-.topbar{display:flex;justify-content:space-between;align-items:center;max-width:880px;margin:0 auto;padding:14px 20px}
-.brand{font-weight:700;font-size:15px;letter-spacing:.02em}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.topbar{display:flex;justify-content:space-between;align-items:center;max-width:880px;margin:0 auto;padding:14px 20px;border-bottom:2px solid var(--ink)}
+.brand{font-weight:800;font-size:15px}
 .brand b{color:var(--accent)}
-select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--ink);border-radius:0;background:#fff;color:var(--ink)}
 main{max-width:880px;margin:0 auto;padding:8px 20px 40px}
-.hero{text-align:center;padding:28px 0 8px}
-.logo{width:96px;height:96px;border-radius:20px;box-shadow:0 4px 18px rgba(0,0,0,.15)}
-h1{font-size:30px;line-height:1.25;margin:18px 0 8px}
-.tagline{font-size:18px;color:#3d3a33;margin:0 auto 6px;max-width:640px}
-.intro{color:var(--muted);max-width:640px;margin:0 auto 22px}
-.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:13px 30px;border-radius:999px;margin:6px 0 4px}
+.hero{text-align:left;padding:32px 0 8px}
+.logo{width:72px;height:72px;border-radius:0}
+h1{font-size:34px;line-height:1.2;margin:20px 0 10px;letter-spacing:-.01em;font-weight:800}
+.tagline{font-size:18px;color:var(--ink);margin:0 0 8px;max-width:640px}
+.intro{color:var(--muted);max-width:640px;margin:0 0 20px}
+.cta-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:12px 28px;border-radius:0;border:2px solid var(--ink)}
 .btn:hover{background:var(--accent-d)}
-.badge{display:block;font-size:13px;color:var(--muted);margin-top:8px}
-.edge-note{font-size:14px;color:var(--muted);margin:10px auto 0;max-width:560px}
+.badge{font-size:13px;color:var(--muted)}
+.edge-note{font-size:14px;color:var(--muted);margin:12px 0 0;max-width:560px}
+.window{margin-top:32px;border:2px solid var(--ink);background:#fff}
+.titlebar{height:30px;border-bottom:2px solid var(--ink);background:repeating-linear-gradient(to bottom,#fff 0 2px,#d8d8d8 2px 3px);display:flex;align-items:center;justify-content:center;position:relative}
+.closebox{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;border:1px solid var(--ink);background:#fff}
+.wintitle{background:#fff;padding:0 10px;font-size:13px;font-weight:700}
+.tabstrip{display:flex;border-bottom:1px solid var(--soft);background:var(--sand)}
+.tab{padding:7px 16px;font-size:13px;border-right:1px solid var(--soft);color:var(--muted)}
+.tab.active{background:#fff;color:var(--ink);font-weight:700}
+.newtab{background:var(--sand);padding:22px}
+.pick{background:#fff;border:2px solid var(--ink);padding:18px 20px;max-width:520px}
+.pick-label{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--accent)}
+.pick h3{margin:0 0 4px;font-size:19px}
+.pick-url{margin:0 0 10px;font-size:14px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.pick-ai{margin:0;font-size:14px;border-left:3px solid var(--accent);padding-left:10px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.chips span{background:#fff;border:1px solid var(--ink);padding:5px 12px;font-size:13px}
 section{margin-top:44px}
-h2{font-size:21px;margin:0 0 14px;padding-bottom:8px;border-bottom:3px solid var(--accent)}
+h2{font-size:21px;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
 ul.tight{list-style:none;margin:0;padding:0}
-ul.tight li{padding:9px 0 9px 26px;position:relative;border-bottom:1px solid var(--line)}
-ul.tight li:before{content:"";position:absolute;left:4px;top:19px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
-ol.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-ol.steps li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+ul.tight li{padding:9px 0 9px 22px;position:relative;border-bottom:1px solid var(--soft)}
+ul.tight li:before{content:"";position:absolute;left:2px;top:19px;width:8px;height:8px;background:var(--accent)}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:step}
+ol.steps li{background:#fff;border:1px solid var(--ink);border-radius:0;padding:16px}
+ol.steps li:before{counter-increment:step;content:counter(step);display:block;font-size:13px;font-weight:800;color:var(--accent);margin-bottom:8px}
 ol.steps li strong{display:block;font-size:17px;margin-bottom:6px}
 ol.steps li span{color:#4a463e;font-size:15px}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.gallery figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gallery figure{margin:0;background:#fff;border:1px solid var(--ink);border-radius:0;overflow:hidden}
 .gallery figure:first-child{grid-column:1/-1}
 .gallery img{display:block;width:100%;height:auto}
 .gallery figcaption{padding:9px 12px;font-size:14px;color:var(--muted)}
-.video{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:#000}
+.video{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:0;border:2px solid var(--ink);background:#000}
 .video iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
 .altlink{margin-top:10px;font-size:15px}
-a{color:var(--accent)}
-footer{max-width:880px;margin:0 auto;padding:24px 20px 40px;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+footer{max-width:880px;margin:0 auto;padding:24px 20px 40px;text-align:center;color:var(--muted);font-size:14px;border-top:2px solid var(--ink)}
 footer a{margin:0 8px}
-@media(max-width:640px){h1{font-size:25px}.tagline{font-size:16px}ol.steps{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}}
+@media(max-width:640px){h1{font-size:26px}.tagline{font-size:16px}ol.steps{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}.newtab{padding:14px}}
 </style>
 </head>
 <body>
@@ -57,9 +75,21 @@ footer a{margin:0 8px}
     <h1 id="name">Bookmark Revive AI - Wake Up Forgotten Bookmarks</h1>
     <p class="tagline" id="short">Bookmark Revive AI takes over your new tab page and helps you rediscover forgotten bookmarks. Favorites, precise search, Rediscover and Shortlist, with an optional one-line AI summary.</p>
     <p class="intro" id="intro">Every time you open your browser, your sleeping bookmarks come find you.</p>
-    <a class="btn" id="installBtn" href="https://chromewebstore.google.com/detail/%E6%8B%BE%E8%B4%9D%E4%B9%A6%E7%AD%BE-ai-%E5%94%A4%E9%86%92%E5%90%83%E7%81%B0%E4%B9%A6%E7%AD%BE/ohphlgmplibmblnonobnngpheddpnoib?hl=en">Add to Chrome</a>
-    <span class="badge" id="freeBadge">Free · Version 1.0.2</span>
+    <p class="cta-row"><a class="btn" id="installBtn" href="https://chromewebstore.google.com/detail/%E6%8B%BE%E8%B4%9D%E4%B9%A6%E7%AD%BE-ai-%E5%94%A4%E9%86%92%E5%90%83%E7%81%B0%E4%B9%A6%E7%AD%BE/ohphlgmplibmblnonobnngpheddpnoib?hl=en">Add to Chrome</a><span class="badge" id="freeBadge">Free · Version 1.0.2</span></p>
     <p class="edge-note" id="edgeNote">Edge version coming soon — 1.0.2 is in review at Microsoft Edge Add-ons.</p>
+    <div class="window" aria-hidden="true">
+      <div class="titlebar"><span class="closebox"></span><span class="wintitle">拾贝 — New Tab</span></div>
+      <div class="tabstrip"><span class="tab active">New Tab</span><span class="tab">+</span></div>
+      <div class="newtab">
+        <div class="pick">
+          <p class="pick-label">Today's pick</p>
+          <h3>Wayback Machine</h3>
+          <p class="pick-url">web.archive.org</p>
+          <p class="pick-ai">Browse snapshots of the web as it used to be.</p>
+        </div>
+        <div class="chips"><span>Favorites</span><span>Shortlist</span><span>Rediscover</span></div>
+      </div>
+    </div>
   </div>
 
   <section>
